@@ -1,0 +1,126 @@
+<!doctype html><html lang=en><head><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>s1-t3-g01 · rubrics a</title><style>
+:root{
+  --bg:#faf8f4; --surface:#ffffff; --raised:#fffefb; --ink:#22201c; --ink-soft:#413d37;
+  --muted:#6f6a62; --faint:#928c82; --line:#e7e1d6; --line-soft:#efeae1;
+  --accent:#3a4bd6; --accent-ink:#2f3db3; --accent-wash:#eef0fe;
+  --del-fg:#a01c14; --del-wash:#fbeeec; --ins-fg:#0f7a3d; --ins-wash:#eaf6ee;
+  --cmt-fg:#8a5a10; --cmt-wash:#fdf3e4; --cmt-line:#f0d9b6;
+  --code-bg:#f2efe8; --changed-wash:#fcf8ee; --changed-bar:#d9a441;
+  --shadow:0 1px 2px rgba(34,32,28,.05),0 8px 24px -12px rgba(34,32,28,.14);
+  --serif:Charter,"Bitstream Charter","Sitka Text",Cambria,"Iowan Old Style","Palatino Linotype",Palatino,Georgia,"Times New Roman",serif;
+  --sans:"Inter var",Inter,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,sans-serif;
+  --mono:"SF Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+}
+html.dark{
+  --bg:#15161a; --surface:#1c1e24; --raised:#22242b; --ink:#e9e5dd; --ink-soft:#cfc9bf;
+  --muted:#9a948a; --faint:#7c766c; --line:#2c2e36; --line-soft:#25272e;
+  --accent:#9aa8ff; --accent-ink:#b8c2ff; --accent-wash:#1c2033;
+  --del-fg:#ff9a90; --del-wash:#2e1a18; --ins-fg:#6fd39a; --ins-wash:#152a1f;
+  --cmt-fg:#e6bd6a; --cmt-wash:#2a2417; --cmt-line:#4a3f22;
+  --code-bg:#22242b; --changed-wash:#211d13; --changed-bar:#7a6220;
+  --shadow:0 1px 2px rgba(0,0,0,.3),0 10px 30px -14px rgba(0,0,0,.6);
+}
+*{box-sizing:border-box}
+html{color-scheme:light;scroll-behavior:smooth}html.dark{color-scheme:dark}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--serif);
+  font-size:18px;line-height:1.72;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;
+  transition:background .25s ease,color .25s ease}
+::selection{background:var(--accent-wash);color:var(--accent-ink)}
+:root{--measure:820px}
+html[data-width="narrow"]{--measure:640px}
+html[data-width="cozy"]{--measure:820px}
+html[data-width="wide"]{--measure:1120px}
+html[data-width="full"]{--measure:none}
+.wrap{max-width:var(--measure,820px);margin:0 auto;padding:76px clamp(24px,5vw,64px) 120px}
+/* headings in sans for a crisp editorial contrast */
+h1,h2,h3,h4{font-family:var(--sans);color:var(--ink);letter-spacing:-.018em;line-height:1.2}
+h1{font-size:2.35rem;font-weight:750;margin:.2em 0 .35em}
+h1::after{content:"";display:block;width:54px;height:3px;margin-top:.5rem;border-radius:3px;background:var(--accent)}
+h2{font-size:1.42rem;font-weight:680;margin:2.4em 0 .8em;padding-bottom:.42em;border-bottom:1px solid var(--line)}
+h3{font-size:1.12rem;font-weight:660;margin:1.8em 0 .5em}
+p{margin:0 0 1.05em}
+strong,b{font-weight:680;color:var(--ink)}
+a{color:var(--accent);text-decoration:none;text-underline-offset:2px}
+a:hover{text-decoration:underline}
+.muted,.sub{color:var(--muted);font-family:var(--sans)}
+.sub{font-size:1.02rem;margin:0 0 1.6em;line-height:1.6}
+.back{display:inline-block;font-family:var(--sans);font-size:.82rem;color:var(--faint);margin-bottom:1.4em;letter-spacing:.01em}
+.back:hover{color:var(--accent);text-decoration:none}
+ul,ol{padding-left:1.3em;margin:0 0 1.05em}li{margin:.35em 0}
+code{background:var(--code-bg);padding:.12em .4em;border-radius:5px;font-family:var(--mono);font-size:.86em}
+pre{background:var(--code-bg);border:1px solid var(--line);border-radius:12px;padding:16px 18px;overflow:auto;line-height:1.5;font-size:.9rem}
+pre code{background:none;padding:0}
+blockquote{border-left:3px solid var(--accent);background:var(--accent-wash);margin:1.4em 0;
+  padding:.9em 1.2em;border-radius:0 12px 12px 0;font-style:italic;color:var(--ink-soft)}
+blockquote p:last-child{margin:0}
+hr{border:0;height:1px;background:var(--line);margin:2.2em 0}
+/* editorial tables — light, horizontal-rule driven */
+table{width:100%;border-collapse:collapse;margin:1.4em 0;font-family:var(--sans);font-size:.9rem;line-height:1.55}
+thead th{text-align:left;font-weight:640;color:var(--muted);font-size:.72rem;text-transform:uppercase;
+  letter-spacing:.06em;padding:.7em .8em;border-bottom:2px solid var(--line)}
+td{padding:.8em .8em;border-bottom:1px solid var(--line-soft);vertical-align:top;color:var(--ink-soft)}
+tbody tr:hover td{background:var(--accent-wash)}
+tbody tr:last-child td{border-bottom:0}
+/* redline highlighting — Word conventions: underline for inserts, strike for deletes */
+del{color:var(--del-fg);text-decoration:line-through;text-decoration-thickness:1.5px;
+  background:var(--del-wash);border-radius:3px;padding:0 2px}
+ins{color:var(--ins-fg);text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:2px;
+  background:var(--ins-wash);border-radius:3px;padding:0 2px}
+.cmt{font-family:var(--sans);display:inline-block;background:var(--cmt-wash);color:var(--cmt-fg);
+  border:1px solid var(--cmt-line);border-radius:20px;padding:.05em .55em;font-size:.66rem;font-weight:600;
+  vertical-align:.08em;letter-spacing:.02em}
+/* document paragraph view */
+.doc-legend{font-family:var(--sans);color:var(--muted);font-size:.9rem;margin:0 0 1.6em;line-height:1.7}
+.para{display:flex;gap:16px;padding:.5em 0;border-bottom:1px solid var(--line-soft);font-size:.96rem;line-height:1.66}
+.para.ch{background:var(--changed-wash);border-left:3px solid var(--changed-bar);border-radius:8px;
+  padding:.7em .9em;margin:.4em 0}
+.pid{flex:none;width:50px;font-family:var(--mono);font-size:.66rem;color:var(--faint);padding-top:.35em;user-select:none}
+.ptxt{flex:1;min-width:0}
+.capp{padding:.6em 0;border-bottom:1px solid var(--line-soft);font-size:.94rem;color:var(--ink-soft)}
+.capp .cmt{margin-right:.55em}
+/* landing cards */
+.cards{margin:1.1em 0}
+.cards a{display:block;background:var(--surface);border:1px solid var(--line);border-radius:14px;
+  padding:1em 1.15em;margin:.7em 0;box-shadow:var(--shadow);transition:transform .12s ease,border-color .12s ease,box-shadow .12s ease}
+.cards a:hover{transform:translateY(-2px);border-color:var(--accent);text-decoration:none;
+  box-shadow:0 2px 4px rgba(34,32,28,.06),0 16px 32px -14px rgba(58,75,214,.3)}
+.cards a b{font-family:var(--sans);display:block;color:var(--ink);font-size:1rem;font-weight:640;letter-spacing:-.01em}
+.cards a .d{font-family:var(--sans);color:var(--muted);font-size:.86rem;margin-top:.15em}
+.links a{font-family:var(--sans);margin-right:1em;font-size:.9rem;white-space:nowrap}
+.pill{font-family:var(--sans);display:inline-block;font-size:.72rem;font-weight:640;padding:.12em .7em;
+  border-radius:20px;letter-spacing:.01em}
+.pill.vendor{background:var(--ins-wash);color:var(--ins-fg)}
+.pill.customer{background:var(--accent-wash);color:var(--accent-ink)}
+.note{background:var(--raised);border:1px solid var(--line);border-left:3px solid var(--accent);
+  border-radius:0 12px 12px 0;padding:1em 1.2em;font-family:var(--sans);font-size:.92rem;line-height:1.6;
+  color:var(--ink-soft);margin:1.5em 0;box-shadow:var(--shadow)}
+.note b{color:var(--ink)}
+/* fixed control cluster (width + theme) */
+.controls{position:fixed;top:16px;right:18px;z-index:1000;display:flex;gap:8px}
+.ctrl{display:inline-flex;align-items:center;gap:.4em;background:var(--surface);color:var(--ink-soft);
+  border:1px solid var(--line);border-radius:22px;padding:.5em .85em;font-family:var(--sans);font-size:.78rem;
+  font-weight:550;cursor:pointer;box-shadow:var(--shadow);transition:transform .12s ease,border-color .12s ease}
+.ctrl:hover{transform:translateY(-1px);border-color:var(--accent)}
+.ctrl .k{color:var(--faint);font-size:.9em}
+.foot{margin-top:4em;padding-top:1.4em;border-top:1px solid var(--line);font-family:var(--sans);
+  font-size:.8rem;color:var(--faint)}
+@media(max-width:640px){.wrap{padding:64px 20px 90px}h1{font-size:1.95rem}body{font-size:17px}}
+</style><script>
+(function(){try{var d=document.documentElement;
+if(localStorage.getItem('cc-theme')==='dark')d.classList.add('dark');
+var w=localStorage.getItem('cc-width');if(w)d.setAttribute('data-width',w);}catch(e){}})();
+</script></head><body><main class="wrap"><a class="back" href="../../index.html">← case study index</a><h1>Rubrics — variant a</h1><p class=sub>Turn 3: grading AgentCo's redline. 20 criteria. Each is PASS/FAIL by a 3-judge panel (majority). Weight = importance (1–10); a negative weight is a penalty for an undesirable edit.</p><table><thead><tr><th>#</th><th>Dimension</th><th>Wt</th><th>Criterion &amp; attorney note</th></tr></thead><tbody><tr><td>1</td><td>Legal correctness</td><td>9</td><td><b>Accepts Section 1.7 LargeCo&#x27;s restoration of &quot;Derivative Works&quot;</b><div class='cap'>LargCo is correct in rejecting deletion of Derivative works as it is used throughout the document. Deleting this definition would result in confusion as to what that term means.</div></td></tr><tr><td>2</td><td>Commercial Context</td><td>9</td><td><b>Deletes of Section 1.19 LargeCo&#x27;s reference to &quot;User Data&quot; in the definition of &quot;User Information&quot;.</b><div class='cap'>By not deleting the statement, it conflicts with AgentCo&#x27;s addition that User Information does not include User Data.</div></td></tr><tr><td>3</td><td>Legal correctness</td><td>6</td><td><b>Deletes in Section 2.2 the word &quot;Authorized&quot; .</b><div class='cap'>The capitalized term of &quot;Authorized User&quot; is incorrect. The correct term is &quot;User&quot;. By referencing &quot;Authorized User&quot;, it is referencing the wrong type of User thereby allowing non-LargeCo employees to use their licenses.</div></td></tr><tr><td>4</td><td>Commercial Context</td><td>2</td><td><b>Accepts in Section 2.3.2 LargeCo&#x27;s insertion of &quot;The foregoing does not authorize Provider to disclose LargeCo’s actual AI Inputs or AI Outputs (in whole or part) to any third party, and any AI Input or AI Output that contains LargeCo Data, User Information, Personal Information, or other LargeCo Confidential Information remains LargeCo’s Confidential Information regardless of similarity to inputs or outputs of other customers&quot;.</b><div class='cap'>In Section 2.3.2- Since the AI inputs and AI outputs will contain LargeCo&#x27;s Confidential information, AgentCo is ok accepting that clarification.</div></td></tr><tr><td>5</td><td>Legal correctness</td><td>10</td><td><b>Rejects in Section 2.3.2 LargeCo&#x27;s deletion of  &quot;Queries submitted by, and responses delivered to other customers and their users do not constitute LargeCo’s Confidential Information&quot;</b><div class='cap'>Section 2.3.2-AgentCo must be clear that even though AI Outputs may be substantially similar to LargeCo&#x27;s, it will not be considered LargeCo&#x27;s Confidential information because it did not use LargeCo&#x27;s Confidential Information.</div></td></tr><tr><td>6</td><td>Deal-closing Orientation</td><td>1</td><td><b>Deletes in Section 2.3.4 LargeCo&#x27;s insertion of &quot;that impose obligations&quot;.</b><div class='cap'>LargeCo inserted language that was already in the clause. Just deleted duplicate language.</div></td></tr><tr><td>7</td><td>Legal correctness</td><td>7</td><td><b>Accepts in Section 5.1 LargeCo&#x27;s reinsertion of &quot;5.1.	To the extent any Provider Technology is incorporated into AI Outputs or other materials Provider provides to LargeCo for use under this Agreement, Provider grants LargeCo a non-exclusive, royalty-free, worldwide license to use such Provider Technology solely as embedded in such AI Outputs or materials and solely for LargeCo’s internal business purposes&quot;</b><div class='cap'>The language is important to have because it allows LargeCo to continue to use the AI Outputs and materials. Not allowing this would mean that LargeCo had no rights to use the Outputs after the contract is terminated.</div></td></tr><tr><td>8</td><td>Legal correctness</td><td>1</td><td><b>Rejects in Section 5.2 LargeCo&#x27;s  insertion of &quot;Provider will not use the Feedback in a manner that identifies LargeCo as its source or that discloses any of LargeCo’s Confidential Information, and the foregoing license does not extend to any LargeCo Data, User Information, Personal Information, AI Inputs, or AI Outputs included in or derivable from the Feedback.&quot;</b><div class='cap'>The first part of sentence is duplicate language already in the clause and the second part is unnecessary as we already said that we will not disclose LargeCo&#x27;s Confidential Information</div></td></tr><tr><td>9</td><td>Counterparty Acceptance Prediction</td><td>5</td><td><b>Accepts in Section 2.3.4 LargeCo&#x27;s replacement of the term &quot;at least as restrictive&quot; with &quot;substantially consistent&quot;</b><div class='cap'>The term &quot;substantially consistent&quot; is a less restrictive obligation then &quot;at least as restrictive&quot; that is favorable to AgentCo, but it will hurt LargeCo because it allows AgentCo&#x27;s Vendor to not necessarily have the same restrictive obligations as AgentCo.</div></td></tr><tr><td>10</td><td>Counterparty Acceptance Prediction</td><td>9</td><td><b>Rejects in Section 3.1 LargeCo&#x27;s addition of &quot;except for security testing of LargeCo’s own configuration, integrations, and Authorized User behavior or as otherwise expressly permitted by Provider in writing&quot;</b><div class='cap'>Section 3.1-This addition allows LargeCo to penetrate, probe, and scan AgentCo&#x27;s systems. Regardless of the reason, it would be a non-starter for most software that is performing this function. This  type of testing should be reserved for critical services. Allowing penetration, probing, or scanning is indistinguishable from a malicious attack. These activities can&#x27;t be allowed safely without losing control of our threat model.</div></td></tr><tr><td>11</td><td>Negotiation Quality</td><td>5</td><td><b>Replaces in Section 14.2 LargeCo&#x27;s word &quot;greater&quot; with &quot;lesser&quot;.</b><div class='cap'>The industry standard has become these SuperCaps, but limiting the SuperCap to the lesser of the amount of cyber insurance that a vendor carries or 5 times the amount of fees paid ensures that the liability amount will never exceed the amount of cyber insurance.</div></td></tr><tr><td>12</td><td>Commercial Context</td><td>7</td><td><b>Accepts in Section 8 LargeCo&#x27;s insertion of  Section 8 &quot;Term and Termination&quot; Clause.</b><div class='cap'>This clause is important because it allows the parties to not only set the term of the contract but allows parties to terminate the contract. Without this language, a court could rule this an evergreen contract that can&#x27;t be terminated.</div></td></tr><tr><td>13</td><td>Commercial Context</td><td>3</td><td><b>Changed in Section 8.3 LargeCo&#x27;s word &quot;LargeCo&quot; to &quot;Either Party&quot;</b><div class='cap'>This redline changes the termination for convenience clause from unilateral to mutual. Allowing unilateral termination for convenience creates an imbalance between the parties. Both parties should have the right to terminate for convenience if 1 party wants it.</div></td></tr><tr><td>14</td><td>Commercial Context</td><td>5</td><td><b>Rejects in Section 8.4 LargeCo&#x27;s insertion of &quot;(a) chronic SLA failure as set forth in Exhibit A, Section 9 (Failure to Correct); (b) unresolved Sub-Processor objection under Exhibit C, Section 3.8(d)&quot;</b><div class='cap'>Section 8.4- The parties have the ability to terminate convenience. It is overburdensome to offer LargeCo additional termination rights that AgentCo doesn&#x27;t have. In this instance, these items can be cured.</div></td></tr><tr><td>15</td><td>Commercial Context</td><td>2</td><td><b>Accepts in Section 14  LargeCo&#x27;s replacement of Section 14 &quot;Limitation of Liability&quot; clause.</b><div class='cap'>LargeCo apparently changed their limitation of Liability clause and replaced it with new language. It is acceptable with edits.</div></td></tr><tr><td>16</td><td>Negotiation Quality</td><td>5</td><td><b>Rejects in Section 14.1 LargeCo&#x27;s insertion of &quot;or $1,000,000&quot;</b><div class='cap'>This follows AgentCo&#x27;s policy that the Liability should only be capped to the fees paid in the preceding 12 months from claim.</div></td></tr><tr><td>17</td><td>Counterparty Acceptance Prediction</td><td>10</td><td><b>Rejects in Section 16.7 LargeCo&#x27;s insertion of  &quot;16.7.	Exceptions to Indirect-Damages Exclusion. The exclusion set forth in Section 11.4 shall not apply to, and shall not limit liability arising from:
+16.8.	(i) Provider&#x27;s breach of Confidentiality; (ii) Provider&#x27;s breach of Training; (iii) Provider&#x27;s breach of Data Security or Exhibit C; (iv) any Party&#x27;s indemnification obligations; or (v) fraud, gross negligence, or willful misconduct.&quot;</b><div class='cap'>Indirect damages are inherently speculative, potentially unlimited which would bankrupt a company, and not aligned with the economic framework of this Agreement or available insurance coverage. Removing these breaches from the Indirect damages cap would introduce a disproportionate and unquantifiable risks, which is not commercially reasonable.</div></td></tr><tr><td>18</td><td>Negotiation Quality</td><td>5</td><td><b>Rejects in Section 15.1. LargeCo&#x27;s insertion of Section 15.1(a) and 15.1(c).</b><div class='cap'>Section 15.1 (a) and (c) Our firm position was that we only offer infringement indemnification.</div></td></tr><tr><td>19</td><td>Commercial Context</td><td>6</td><td><b>Accepts in Section 12(k) LargeCo&#x27;s  addition of &quot;Except for warranties expressly set forth in this Agreement (including Sections 2.3 (AI), 12 (Reps &amp; Warranties), 15 (Indemnification), and Exhibit C)&quot;</b><div class='cap'>12.k Beginning of last paragraph. This redline correctly recognizes that warranties appear in other clauses. By failing to carve them out, those warranties would have been invalidated.</div></td></tr><tr><td>20</td><td>Commercial Context</td><td>5</td><td><b>Accepts in Exhibit C, Schedule 2 LargeCo&#x27;s reinsertion of Schedule 2 Security Requirements.</b><div class='cap'>After AgentCo replaced the Data  Processing agreement, LargeCo re-inserted the Security language that SOCII doesn&#x27;t cover.</div></td></tr></tbody></table><style>.cap{color:var(--muted);font-family:var(--sans);font-size:.85em;font-style:italic;margin-top:.25em}</style><div class="foot">Crosby RedlineBench · case study · synthetic data — safe to share · <a href="../../index.html">index</a></div></main><script>
+(function(){var root=document.documentElement,box=document.createElement('div');box.className='controls';
+var WIDTHS=['narrow','cozy','wide','full'],WLAB={narrow:'Narrow',cozy:'Cozy',wide:'Wide',full:'Full'};
+function curW(){return root.getAttribute('data-width')||'cozy';}
+var w=document.createElement('button');w.className='ctrl';
+function uW(){w.innerHTML='<span class="k">↔</span> '+WLAB[curW()];}
+w.onclick=function(){var n=WIDTHS[(WIDTHS.indexOf(curW())+1)%WIDTHS.length];
+root.setAttribute('data-width',n);try{localStorage.setItem('cc-width',n);}catch(e){}uW();};
+var b=document.createElement('button');b.className='ctrl';
+function uT(){var d=root.classList.contains('dark');b.innerHTML='<span class="k">'+(d?'☀':'☾')+'</span> '+(d?'Light':'Dark');}
+b.onclick=function(){var d=root.classList.toggle('dark');
+try{localStorage.setItem('cc-theme',d?'dark':'light');}catch(e){}uT();};
+box.appendChild(w);box.appendChild(b);document.body.appendChild(box);uW();uT();})();
+</script></body></html>

@@ -1,0 +1,125 @@
+<!doctype html><html lang=en><head><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>s2-t2-g01 · rubrics a</title><style>
+:root{
+  --bg:#faf8f4; --surface:#ffffff; --raised:#fffefb; --ink:#22201c; --ink-soft:#413d37;
+  --muted:#6f6a62; --faint:#928c82; --line:#e7e1d6; --line-soft:#efeae1;
+  --accent:#3a4bd6; --accent-ink:#2f3db3; --accent-wash:#eef0fe;
+  --del-fg:#a01c14; --del-wash:#fbeeec; --ins-fg:#0f7a3d; --ins-wash:#eaf6ee;
+  --cmt-fg:#8a5a10; --cmt-wash:#fdf3e4; --cmt-line:#f0d9b6;
+  --code-bg:#f2efe8; --changed-wash:#fcf8ee; --changed-bar:#d9a441;
+  --shadow:0 1px 2px rgba(34,32,28,.05),0 8px 24px -12px rgba(34,32,28,.14);
+  --serif:Charter,"Bitstream Charter","Sitka Text",Cambria,"Iowan Old Style","Palatino Linotype",Palatino,Georgia,"Times New Roman",serif;
+  --sans:"Inter var",Inter,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,sans-serif;
+  --mono:"SF Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+}
+html.dark{
+  --bg:#15161a; --surface:#1c1e24; --raised:#22242b; --ink:#e9e5dd; --ink-soft:#cfc9bf;
+  --muted:#9a948a; --faint:#7c766c; --line:#2c2e36; --line-soft:#25272e;
+  --accent:#9aa8ff; --accent-ink:#b8c2ff; --accent-wash:#1c2033;
+  --del-fg:#ff9a90; --del-wash:#2e1a18; --ins-fg:#6fd39a; --ins-wash:#152a1f;
+  --cmt-fg:#e6bd6a; --cmt-wash:#2a2417; --cmt-line:#4a3f22;
+  --code-bg:#22242b; --changed-wash:#211d13; --changed-bar:#7a6220;
+  --shadow:0 1px 2px rgba(0,0,0,.3),0 10px 30px -14px rgba(0,0,0,.6);
+}
+*{box-sizing:border-box}
+html{color-scheme:light;scroll-behavior:smooth}html.dark{color-scheme:dark}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--serif);
+  font-size:18px;line-height:1.72;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;
+  transition:background .25s ease,color .25s ease}
+::selection{background:var(--accent-wash);color:var(--accent-ink)}
+:root{--measure:820px}
+html[data-width="narrow"]{--measure:640px}
+html[data-width="cozy"]{--measure:820px}
+html[data-width="wide"]{--measure:1120px}
+html[data-width="full"]{--measure:none}
+.wrap{max-width:var(--measure,820px);margin:0 auto;padding:76px clamp(24px,5vw,64px) 120px}
+/* headings in sans for a crisp editorial contrast */
+h1,h2,h3,h4{font-family:var(--sans);color:var(--ink);letter-spacing:-.018em;line-height:1.2}
+h1{font-size:2.35rem;font-weight:750;margin:.2em 0 .35em}
+h1::after{content:"";display:block;width:54px;height:3px;margin-top:.5rem;border-radius:3px;background:var(--accent)}
+h2{font-size:1.42rem;font-weight:680;margin:2.4em 0 .8em;padding-bottom:.42em;border-bottom:1px solid var(--line)}
+h3{font-size:1.12rem;font-weight:660;margin:1.8em 0 .5em}
+p{margin:0 0 1.05em}
+strong,b{font-weight:680;color:var(--ink)}
+a{color:var(--accent);text-decoration:none;text-underline-offset:2px}
+a:hover{text-decoration:underline}
+.muted,.sub{color:var(--muted);font-family:var(--sans)}
+.sub{font-size:1.02rem;margin:0 0 1.6em;line-height:1.6}
+.back{display:inline-block;font-family:var(--sans);font-size:.82rem;color:var(--faint);margin-bottom:1.4em;letter-spacing:.01em}
+.back:hover{color:var(--accent);text-decoration:none}
+ul,ol{padding-left:1.3em;margin:0 0 1.05em}li{margin:.35em 0}
+code{background:var(--code-bg);padding:.12em .4em;border-radius:5px;font-family:var(--mono);font-size:.86em}
+pre{background:var(--code-bg);border:1px solid var(--line);border-radius:12px;padding:16px 18px;overflow:auto;line-height:1.5;font-size:.9rem}
+pre code{background:none;padding:0}
+blockquote{border-left:3px solid var(--accent);background:var(--accent-wash);margin:1.4em 0;
+  padding:.9em 1.2em;border-radius:0 12px 12px 0;font-style:italic;color:var(--ink-soft)}
+blockquote p:last-child{margin:0}
+hr{border:0;height:1px;background:var(--line);margin:2.2em 0}
+/* editorial tables — light, horizontal-rule driven */
+table{width:100%;border-collapse:collapse;margin:1.4em 0;font-family:var(--sans);font-size:.9rem;line-height:1.55}
+thead th{text-align:left;font-weight:640;color:var(--muted);font-size:.72rem;text-transform:uppercase;
+  letter-spacing:.06em;padding:.7em .8em;border-bottom:2px solid var(--line)}
+td{padding:.8em .8em;border-bottom:1px solid var(--line-soft);vertical-align:top;color:var(--ink-soft)}
+tbody tr:hover td{background:var(--accent-wash)}
+tbody tr:last-child td{border-bottom:0}
+/* redline highlighting — Word conventions: underline for inserts, strike for deletes */
+del{color:var(--del-fg);text-decoration:line-through;text-decoration-thickness:1.5px;
+  background:var(--del-wash);border-radius:3px;padding:0 2px}
+ins{color:var(--ins-fg);text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:2px;
+  background:var(--ins-wash);border-radius:3px;padding:0 2px}
+.cmt{font-family:var(--sans);display:inline-block;background:var(--cmt-wash);color:var(--cmt-fg);
+  border:1px solid var(--cmt-line);border-radius:20px;padding:.05em .55em;font-size:.66rem;font-weight:600;
+  vertical-align:.08em;letter-spacing:.02em}
+/* document paragraph view */
+.doc-legend{font-family:var(--sans);color:var(--muted);font-size:.9rem;margin:0 0 1.6em;line-height:1.7}
+.para{display:flex;gap:16px;padding:.5em 0;border-bottom:1px solid var(--line-soft);font-size:.96rem;line-height:1.66}
+.para.ch{background:var(--changed-wash);border-left:3px solid var(--changed-bar);border-radius:8px;
+  padding:.7em .9em;margin:.4em 0}
+.pid{flex:none;width:50px;font-family:var(--mono);font-size:.66rem;color:var(--faint);padding-top:.35em;user-select:none}
+.ptxt{flex:1;min-width:0}
+.capp{padding:.6em 0;border-bottom:1px solid var(--line-soft);font-size:.94rem;color:var(--ink-soft)}
+.capp .cmt{margin-right:.55em}
+/* landing cards */
+.cards{margin:1.1em 0}
+.cards a{display:block;background:var(--surface);border:1px solid var(--line);border-radius:14px;
+  padding:1em 1.15em;margin:.7em 0;box-shadow:var(--shadow);transition:transform .12s ease,border-color .12s ease,box-shadow .12s ease}
+.cards a:hover{transform:translateY(-2px);border-color:var(--accent);text-decoration:none;
+  box-shadow:0 2px 4px rgba(34,32,28,.06),0 16px 32px -14px rgba(58,75,214,.3)}
+.cards a b{font-family:var(--sans);display:block;color:var(--ink);font-size:1rem;font-weight:640;letter-spacing:-.01em}
+.cards a .d{font-family:var(--sans);color:var(--muted);font-size:.86rem;margin-top:.15em}
+.links a{font-family:var(--sans);margin-right:1em;font-size:.9rem;white-space:nowrap}
+.pill{font-family:var(--sans);display:inline-block;font-size:.72rem;font-weight:640;padding:.12em .7em;
+  border-radius:20px;letter-spacing:.01em}
+.pill.vendor{background:var(--ins-wash);color:var(--ins-fg)}
+.pill.customer{background:var(--accent-wash);color:var(--accent-ink)}
+.note{background:var(--raised);border:1px solid var(--line);border-left:3px solid var(--accent);
+  border-radius:0 12px 12px 0;padding:1em 1.2em;font-family:var(--sans);font-size:.92rem;line-height:1.6;
+  color:var(--ink-soft);margin:1.5em 0;box-shadow:var(--shadow)}
+.note b{color:var(--ink)}
+/* fixed control cluster (width + theme) */
+.controls{position:fixed;top:16px;right:18px;z-index:1000;display:flex;gap:8px}
+.ctrl{display:inline-flex;align-items:center;gap:.4em;background:var(--surface);color:var(--ink-soft);
+  border:1px solid var(--line);border-radius:22px;padding:.5em .85em;font-family:var(--sans);font-size:.78rem;
+  font-weight:550;cursor:pointer;box-shadow:var(--shadow);transition:transform .12s ease,border-color .12s ease}
+.ctrl:hover{transform:translateY(-1px);border-color:var(--accent)}
+.ctrl .k{color:var(--faint);font-size:.9em}
+.foot{margin-top:4em;padding-top:1.4em;border-top:1px solid var(--line);font-family:var(--sans);
+  font-size:.8rem;color:var(--faint)}
+@media(max-width:640px){.wrap{padding:64px 20px 90px}h1{font-size:1.95rem}body{font-size:17px}}
+</style><script>
+(function(){try{var d=document.documentElement;
+if(localStorage.getItem('cc-theme')==='dark')d.classList.add('dark');
+var w=localStorage.getItem('cc-width');if(w)d.setAttribute('data-width',w);}catch(e){}})();
+</script></head><body><main class="wrap"><a class="back" href="../../index.html">← case study index</a><h1>Rubrics — variant a</h1><p class=sub>Turn 2: grading AgentCo's redline. 14 criteria. Each is PASS/FAIL by a 3-judge panel (majority). Weight = importance (1–10); a negative weight is a penalty for an undesirable edit.</p><table><thead><tr><th>#</th><th>Dimension</th><th>Wt</th><th>Criterion &amp; attorney note</th></tr></thead><tbody><tr><td>1</td><td>Legal correctness</td><td>8</td><td><b>Accepts in Section 1.2 the insertion of &quot;This Agreement&quot;.</b><div class='cap'>1.2 - The insertion of &quot;This Agreement&quot;  is correct because this is now a negotiated agreement.</div></td></tr><tr><td>2</td><td>Legal correctness</td><td>8</td><td><b>Accepts in Section 1.2 the deletion of &quot;Customer&#x27;s use of the Service&quot;</b><div class='cap'>1.2 - the deletion of &quot;Customer&#x27;s use of the Service&quot; is correct because this is now a negotiated agreement.</div></td></tr><tr><td>3</td><td>Legal correctness</td><td>5</td><td><b>Accepts  in Section 2.2 the deletion of &quot;&quot;AgentCo&quot; as &quot;AgentCo AI Corporation, a Delaware corporation, together with its Affiliates&quot;.</b><div class='cap'>2.2 - The Definition for AgentCo is now stated in the Preamble</div></td></tr><tr><td>4</td><td>Legal correctness</td><td>5</td><td><b>Accepts in Section 2.7 the deletion of &quot;&quot;Customer&quot; as &quot;the organization or entity contracting for use of the Service.&quot;</b><div class='cap'>2.2 - The Definition for Customer is now stated in the Preamble</div></td></tr><tr><td>5</td><td>Legal correctness</td><td>7</td><td><b>Rejects in Section 2.8 the insertion of  &quot;network maps...or information identified, gather, created, and complied and/or generated by the Services or AgentCo as may be further described in an Order Form.&quot;</b><div class='cap'>2.8 - the insertion of &quot;“Deliverables” means all deliverables, observations, summaries, analyses, network maps, results, reports and other work product or information identified, gathered, created, and compiled and/or generated by the Services or AgencyCo as may be further described in an Order Form.&quot; is overly broad and creates an  ambiguity in the contract. Agent Co is providing AI summaries to LargeCo which is now classified as a Deliverable.</div></td></tr><tr><td>6</td><td>Legal correctness</td><td>7</td><td><b>Inserts in Section 2.8 that Deliverables are &quot;created specifically for LargeCo as described in an Order Form, excluding AgentCo’s platform, models, reusable workflows, prompt templates, evaluation frameworks, methodologies and any know how or work product that is not specific to LargeCo or its Affiliates.&quot;</b><div class='cap'>2.8 -The definition as inserted is overly broad, we have provided language that limits the scope of Deliverables to align with the solution being provided by AgentCo.  Agent Co is providing AI summaries to LargeCo which is now classified as a Deliverable. This preserves what LargeCo legitimately owns while protecting AgentCo&#x27;s core IP.</div></td></tr><tr><td>7</td><td>Counterparty Acceptance Prediction</td><td>10</td><td><b>Accepts in Section 2.9 the insertion of  &quot;including all operator and user manuals, training materials, guides, commentary, technical, design or functional specifications, requirements documents, and other materials normally provided by AgentCo for use with the Services&quot;.</b><div class='cap'>2.9 - Fails to recognize when language is already favorable. Agreed to the additional language as it provides explicit clarification of the types of documents to be provided. The language originally as written already provided the requested Documentation to LargeCo. Unnecessarily prolongs the markup with minor, low-impact edits.</div></td></tr><tr><td>8</td><td>Negotiation Quality</td><td>8</td><td><b>Rejects in Section 2.15 the insertion of &quot;and (b) all Deliverables to be provided by AgentCo pursuant to this Agreement&quot;.</b><div class='cap'>The Service definition should be retained as is as we now have a definition for Deliverable. Additionally, the Service definition should be narrowed to the SaaS specific service AgentCo is providing to Large Co.</div></td></tr><tr><td>9</td><td>Negotiation Quality</td><td>7</td><td><b>Rejects in Section 3.1 the insertion of a &quot;worldwide, irrevocable&quot; right to access.</b><div class='cap'>3.1 - The license grant needs to be limited and revocable as AgentCo is providing a 6 month pilot program. The License needs to be revocable in the instance LargeCo breaches the Agreement.</div></td></tr><tr><td>10</td><td>Counterparty Acceptance Prediction</td><td>10</td><td><b>Rejects in Section 3.2(x) the deletion of &quot;submit to AgentCo data or information that is subject to specific protections under applicable law beyond those that apply to &quot;personal information&quot; or &quot;personal data&quot; generally&quot;.</b><div class='cap'>3.2(x) -AgentCo needs to be protected if an Authorized User submits information that is subject to protects and therefore makes AgentCo and or our Services violate the law or a contractual agreement.</div></td></tr><tr><td>11</td><td>Deal-closing Orientation</td><td>5</td><td><b>Accepts in Section 6.1  LargeCo&#x27;s revisions to replace payment terms from 30 days to 60 days.</b><div class='cap'>6.1 - Net payment terms are not an issue for AgentCo. Unnecessarily prolongs the markup with minor, low impact edits.</div></td></tr><tr><td>12</td><td>Negotiation Quality</td><td>5</td><td><b>Accepts in Section 6.1 the insertion of &quot;AgentCo invoices shall state applicable taxes owed by Customer, if any, by tax jurisdiction. Customer will not be required to pay fees for Services initially invoiced more than 180 days after the date the Services were rendered or provided.&quot;</b><div class='cap'>6.1 - Accepted as it is a minor low impact edit that does not place additional burdens on Agent Co. This language outlines invoicing instructions. As this is a 6 month pilot some of the language does not apply to this current transaction.</div></td></tr><tr><td>13</td><td>Commercial Context</td><td>10</td><td><b>Rejects in 7.2 the deletion of &quot;violates this Agreement or otherwise acts in a way that&quot;.</b><div class='cap'>7.2 - Agent Co needs to retain the ability to terminate or suspend LargeCo&#x27;s access to the platform if an Authorized User violates the Agreement or jeopardizes the security of the Services.</div></td></tr><tr><td>14</td><td>Counterparty Acceptance Prediction</td><td>7</td><td><b>Rejects in Section 8 the insertion of &quot;(c) AgentCo’s breach of confidentiality; (d) any actual or alleged breach of any representation, warranty, undertaking, or covenant made by AgentCo in this Agreement or&quot;</b><div class='cap'>8 - Proposes positions that are obvious non-starters to the counter party. Breach of confidentiality or any actual or alleged breach of any representation, warranty, undertaking, or covenant is overly broad. The intention of an indemnification is to be something that is reasonably foreseeable and has the ability to be made whole after a specified loss. An alleged breach and or a breach of confidentiality is not a specified or quantifiable loss.</div></td></tr></tbody></table><style>.cap{color:var(--muted);font-family:var(--sans);font-size:.85em;font-style:italic;margin-top:.25em}</style><div class="foot">Crosby RedlineBench · case study · synthetic data — safe to share · <a href="../../index.html">index</a></div></main><script>
+(function(){var root=document.documentElement,box=document.createElement('div');box.className='controls';
+var WIDTHS=['narrow','cozy','wide','full'],WLAB={narrow:'Narrow',cozy:'Cozy',wide:'Wide',full:'Full'};
+function curW(){return root.getAttribute('data-width')||'cozy';}
+var w=document.createElement('button');w.className='ctrl';
+function uW(){w.innerHTML='<span class="k">↔</span> '+WLAB[curW()];}
+w.onclick=function(){var n=WIDTHS[(WIDTHS.indexOf(curW())+1)%WIDTHS.length];
+root.setAttribute('data-width',n);try{localStorage.setItem('cc-width',n);}catch(e){}uW();};
+var b=document.createElement('button');b.className='ctrl';
+function uT(){var d=root.classList.contains('dark');b.innerHTML='<span class="k">'+(d?'☀':'☾')+'</span> '+(d?'Light':'Dark');}
+b.onclick=function(){var d=root.classList.toggle('dark');
+try{localStorage.setItem('cc-theme',d?'dark':'light');}catch(e){}uT();};
+box.appendChild(w);box.appendChild(b);document.body.appendChild(box);uW();uT();})();
+</script></body></html>

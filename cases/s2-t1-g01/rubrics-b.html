@@ -1,0 +1,125 @@
+<!doctype html><html lang=en><head><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>s2-t1-g01 · rubrics b</title><style>
+:root{
+  --bg:#faf8f4; --surface:#ffffff; --raised:#fffefb; --ink:#22201c; --ink-soft:#413d37;
+  --muted:#6f6a62; --faint:#928c82; --line:#e7e1d6; --line-soft:#efeae1;
+  --accent:#3a4bd6; --accent-ink:#2f3db3; --accent-wash:#eef0fe;
+  --del-fg:#a01c14; --del-wash:#fbeeec; --ins-fg:#0f7a3d; --ins-wash:#eaf6ee;
+  --cmt-fg:#8a5a10; --cmt-wash:#fdf3e4; --cmt-line:#f0d9b6;
+  --code-bg:#f2efe8; --changed-wash:#fcf8ee; --changed-bar:#d9a441;
+  --shadow:0 1px 2px rgba(34,32,28,.05),0 8px 24px -12px rgba(34,32,28,.14);
+  --serif:Charter,"Bitstream Charter","Sitka Text",Cambria,"Iowan Old Style","Palatino Linotype",Palatino,Georgia,"Times New Roman",serif;
+  --sans:"Inter var",Inter,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,sans-serif;
+  --mono:"SF Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+}
+html.dark{
+  --bg:#15161a; --surface:#1c1e24; --raised:#22242b; --ink:#e9e5dd; --ink-soft:#cfc9bf;
+  --muted:#9a948a; --faint:#7c766c; --line:#2c2e36; --line-soft:#25272e;
+  --accent:#9aa8ff; --accent-ink:#b8c2ff; --accent-wash:#1c2033;
+  --del-fg:#ff9a90; --del-wash:#2e1a18; --ins-fg:#6fd39a; --ins-wash:#152a1f;
+  --cmt-fg:#e6bd6a; --cmt-wash:#2a2417; --cmt-line:#4a3f22;
+  --code-bg:#22242b; --changed-wash:#211d13; --changed-bar:#7a6220;
+  --shadow:0 1px 2px rgba(0,0,0,.3),0 10px 30px -14px rgba(0,0,0,.6);
+}
+*{box-sizing:border-box}
+html{color-scheme:light;scroll-behavior:smooth}html.dark{color-scheme:dark}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--serif);
+  font-size:18px;line-height:1.72;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;
+  transition:background .25s ease,color .25s ease}
+::selection{background:var(--accent-wash);color:var(--accent-ink)}
+:root{--measure:820px}
+html[data-width="narrow"]{--measure:640px}
+html[data-width="cozy"]{--measure:820px}
+html[data-width="wide"]{--measure:1120px}
+html[data-width="full"]{--measure:none}
+.wrap{max-width:var(--measure,820px);margin:0 auto;padding:76px clamp(24px,5vw,64px) 120px}
+/* headings in sans for a crisp editorial contrast */
+h1,h2,h3,h4{font-family:var(--sans);color:var(--ink);letter-spacing:-.018em;line-height:1.2}
+h1{font-size:2.35rem;font-weight:750;margin:.2em 0 .35em}
+h1::after{content:"";display:block;width:54px;height:3px;margin-top:.5rem;border-radius:3px;background:var(--accent)}
+h2{font-size:1.42rem;font-weight:680;margin:2.4em 0 .8em;padding-bottom:.42em;border-bottom:1px solid var(--line)}
+h3{font-size:1.12rem;font-weight:660;margin:1.8em 0 .5em}
+p{margin:0 0 1.05em}
+strong,b{font-weight:680;color:var(--ink)}
+a{color:var(--accent);text-decoration:none;text-underline-offset:2px}
+a:hover{text-decoration:underline}
+.muted,.sub{color:var(--muted);font-family:var(--sans)}
+.sub{font-size:1.02rem;margin:0 0 1.6em;line-height:1.6}
+.back{display:inline-block;font-family:var(--sans);font-size:.82rem;color:var(--faint);margin-bottom:1.4em;letter-spacing:.01em}
+.back:hover{color:var(--accent);text-decoration:none}
+ul,ol{padding-left:1.3em;margin:0 0 1.05em}li{margin:.35em 0}
+code{background:var(--code-bg);padding:.12em .4em;border-radius:5px;font-family:var(--mono);font-size:.86em}
+pre{background:var(--code-bg);border:1px solid var(--line);border-radius:12px;padding:16px 18px;overflow:auto;line-height:1.5;font-size:.9rem}
+pre code{background:none;padding:0}
+blockquote{border-left:3px solid var(--accent);background:var(--accent-wash);margin:1.4em 0;
+  padding:.9em 1.2em;border-radius:0 12px 12px 0;font-style:italic;color:var(--ink-soft)}
+blockquote p:last-child{margin:0}
+hr{border:0;height:1px;background:var(--line);margin:2.2em 0}
+/* editorial tables — light, horizontal-rule driven */
+table{width:100%;border-collapse:collapse;margin:1.4em 0;font-family:var(--sans);font-size:.9rem;line-height:1.55}
+thead th{text-align:left;font-weight:640;color:var(--muted);font-size:.72rem;text-transform:uppercase;
+  letter-spacing:.06em;padding:.7em .8em;border-bottom:2px solid var(--line)}
+td{padding:.8em .8em;border-bottom:1px solid var(--line-soft);vertical-align:top;color:var(--ink-soft)}
+tbody tr:hover td{background:var(--accent-wash)}
+tbody tr:last-child td{border-bottom:0}
+/* redline highlighting — Word conventions: underline for inserts, strike for deletes */
+del{color:var(--del-fg);text-decoration:line-through;text-decoration-thickness:1.5px;
+  background:var(--del-wash);border-radius:3px;padding:0 2px}
+ins{color:var(--ins-fg);text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:2px;
+  background:var(--ins-wash);border-radius:3px;padding:0 2px}
+.cmt{font-family:var(--sans);display:inline-block;background:var(--cmt-wash);color:var(--cmt-fg);
+  border:1px solid var(--cmt-line);border-radius:20px;padding:.05em .55em;font-size:.66rem;font-weight:600;
+  vertical-align:.08em;letter-spacing:.02em}
+/* document paragraph view */
+.doc-legend{font-family:var(--sans);color:var(--muted);font-size:.9rem;margin:0 0 1.6em;line-height:1.7}
+.para{display:flex;gap:16px;padding:.5em 0;border-bottom:1px solid var(--line-soft);font-size:.96rem;line-height:1.66}
+.para.ch{background:var(--changed-wash);border-left:3px solid var(--changed-bar);border-radius:8px;
+  padding:.7em .9em;margin:.4em 0}
+.pid{flex:none;width:50px;font-family:var(--mono);font-size:.66rem;color:var(--faint);padding-top:.35em;user-select:none}
+.ptxt{flex:1;min-width:0}
+.capp{padding:.6em 0;border-bottom:1px solid var(--line-soft);font-size:.94rem;color:var(--ink-soft)}
+.capp .cmt{margin-right:.55em}
+/* landing cards */
+.cards{margin:1.1em 0}
+.cards a{display:block;background:var(--surface);border:1px solid var(--line);border-radius:14px;
+  padding:1em 1.15em;margin:.7em 0;box-shadow:var(--shadow);transition:transform .12s ease,border-color .12s ease,box-shadow .12s ease}
+.cards a:hover{transform:translateY(-2px);border-color:var(--accent);text-decoration:none;
+  box-shadow:0 2px 4px rgba(34,32,28,.06),0 16px 32px -14px rgba(58,75,214,.3)}
+.cards a b{font-family:var(--sans);display:block;color:var(--ink);font-size:1rem;font-weight:640;letter-spacing:-.01em}
+.cards a .d{font-family:var(--sans);color:var(--muted);font-size:.86rem;margin-top:.15em}
+.links a{font-family:var(--sans);margin-right:1em;font-size:.9rem;white-space:nowrap}
+.pill{font-family:var(--sans);display:inline-block;font-size:.72rem;font-weight:640;padding:.12em .7em;
+  border-radius:20px;letter-spacing:.01em}
+.pill.vendor{background:var(--ins-wash);color:var(--ins-fg)}
+.pill.customer{background:var(--accent-wash);color:var(--accent-ink)}
+.note{background:var(--raised);border:1px solid var(--line);border-left:3px solid var(--accent);
+  border-radius:0 12px 12px 0;padding:1em 1.2em;font-family:var(--sans);font-size:.92rem;line-height:1.6;
+  color:var(--ink-soft);margin:1.5em 0;box-shadow:var(--shadow)}
+.note b{color:var(--ink)}
+/* fixed control cluster (width + theme) */
+.controls{position:fixed;top:16px;right:18px;z-index:1000;display:flex;gap:8px}
+.ctrl{display:inline-flex;align-items:center;gap:.4em;background:var(--surface);color:var(--ink-soft);
+  border:1px solid var(--line);border-radius:22px;padding:.5em .85em;font-family:var(--sans);font-size:.78rem;
+  font-weight:550;cursor:pointer;box-shadow:var(--shadow);transition:transform .12s ease,border-color .12s ease}
+.ctrl:hover{transform:translateY(-1px);border-color:var(--accent)}
+.ctrl .k{color:var(--faint);font-size:.9em}
+.foot{margin-top:4em;padding-top:1.4em;border-top:1px solid var(--line);font-family:var(--sans);
+  font-size:.8rem;color:var(--faint)}
+@media(max-width:640px){.wrap{padding:64px 20px 90px}h1{font-size:1.95rem}body{font-size:17px}}
+</style><script>
+(function(){try{var d=document.documentElement;
+if(localStorage.getItem('cc-theme')==='dark')d.classList.add('dark');
+var w=localStorage.getItem('cc-width');if(w)d.setAttribute('data-width',w);}catch(e){}})();
+</script></head><body><main class="wrap"><a class="back" href="../../index.html">← case study index</a><h1>Rubrics — variant b</h1><p class=sub>Turn 1: grading LargeCo's redline. 21 criteria. Each is PASS/FAIL by a 3-judge panel (majority). Weight = importance (1–10); a negative weight is a penalty for an undesirable edit.</p><table><thead><tr><th>#</th><th>Dimension</th><th>Wt</th><th>Criterion &amp; attorney note</th></tr></thead><tbody><tr><td>1</td><td>Legal correctness</td><td>10</td><td><b>Inserts in the first paragraph of the agreement a preamble identifying the parties&#x27; full legal entity names.</b><div class='cap'>The contract must appropriately define the parties, the agreement, and the consideration upon which the agreement is based.</div></td></tr><tr><td>2</td><td>Commercial Context</td><td>9</td><td><b>Inserts a definition in Section 2.3 of Agents which &quot;means any and all employees, contractors, subcontractors, third-party service providers or partners, or agents providing any portion of the Services (as defined below) or performing any of AgentCo’s obligations under this Agreement.&quot;</b><div class='cap'>If AgentCo has third parties providing services on its behalf under the Agreement, Agents must be a defined term.</div></td></tr><tr><td>3</td><td>Commercial Context</td><td>9</td><td><b>Inserts as Section 2.4 a definition of &quot;Applicable Law&quot; as all federal, state and local laws, statutes and ordinances that could apply to the Agreement.</b><div class='cap'>If each party must comply with applicable laws under the Agreement, then the contract must adequately define the meaning of Applicable Laws.</div></td></tr><tr><td>4</td><td>Legal correctness</td><td>10</td><td><b>Inserts a comprehensive definition of &quot;Confidential Information&quot; in Section 2.6 as all Personal Information, Data, passwords, and information shared through the use of the Service.</b><div class='cap'>The definition of confidential information when sharing personally identifiable information in a SaaS agreement is very important and cannot be reduced to a short description; it must be exhaustive.</div></td></tr><tr><td>5</td><td>Commercial Context</td><td>10</td><td><b>Inserts the definition of Customer Data in Section 2.9 which ” means any information entered, submitted, transferred, or uploaded to, Processed (as defined in Exhibit A) in connection with, or otherwise collected, stored, accessed or received by or in connection with any of the Service, or otherwise provided or made available to AgentCo by or from LargeCo or on LargeCo’s behalf. Customer Data shall also include images, artwork, graphics, software, text, media, video, audio, streams, documents, User Information (as defined below), data, including but not limited to any end user data, or other content, materials or information, in any media and format, and any and all Intellectual Property (as defined below) relating to any of the foregoing.&quot;</b><div class='cap'>Since LargeCo will be sharing its data with AgentCo, there must be a clear definition of Customer Data in the Agreement.</div></td></tr><tr><td>6</td><td>Commercial Context</td><td>10</td><td><b>Inserts the definition of Deliverables in Section 2.10 which &quot;means all deliverables, observations, summaries, analyses, network maps, results, reports and other work product or information identified, gathered, created, and compiled and/or generated by the Services or Provider as may be further described in an Order Form.&quot;</b><div class='cap'>The definitions section must include a clear description of the deliverables that AgentCo will provide to LargeCo under the Agreement.</div></td></tr><tr><td>7</td><td>Commercial Context</td><td>10</td><td><b>Inserts a definition of &quot;Derivative Work &quot;in Section 2.11 which means a work which is based upon, compiles, or includes a pre-existing work.</b><div class='cap'>The agreement must clearly define what is a pre-existing work belonging to AgentCo and what is a derivative work that arises out of the Services provided by AgentCo to LargeCo under the terms of the Agreement.</div></td></tr><tr><td>8</td><td>Commercial Context</td><td>10</td><td><b>Inserts the definition of Documentation in Section 2.12 &quot;including, but not limited to all operator and user manuals, training materials, guides, commentary, technical, design or functional specifications, requirements documents, and other materials normally provided by AgentCo to Customer for use with the Service.&quot;</b><div class='cap'>It is important to comprehensively define what documentation must be provided by AgentCo in accordance with the provision of the Services.</div></td></tr><tr><td>9</td><td>Commercial Context</td><td>10</td><td><b>Inserts the definition of &quot;Intellectual Property&quot; in Section 2.16 which means any and all proprietary or intellectual property rights.</b><div class='cap'>Under a SaaS agreement, it is imperative that the parties accurately define intellectual property.</div></td></tr><tr><td>10</td><td>Commercial Context</td><td>10</td><td><b>Inserts the definition of Order Form in Section 2.17 which &quot;means an ordering document, purchasing form or other document that is agreed and signed by both Provider and LargeCo that specifies the Services to be delivered by Provider, the associated fees, the term, any customizations, and any other special terms related to such Services ordered under this Agreement.&quot;</b><div class='cap'>The Agreement must accurately reflect the definition of the Order Form or document describing the Services being purchased and provided.</div></td></tr><tr><td>11</td><td>Commercial Context</td><td>10</td><td><b>Removes the definition of Protected Health Information in Section 2.13 which &quot;Protected Health Information” has the same meaning as defined under Health Insurance Portability and Accountability Act of 1996, together with its implementing regulations, 45 CFR Parts 160 and 164, and the Health Information Technology for Economic and Clinical Health Act.</b><div class='cap'>Since there is no PHI being shared under this Agreement, this language is inapplicable and should be removed.</div></td></tr><tr><td>12</td><td>Commercial Context</td><td>10</td><td><b>Inserts the definition of Personal Information in Section 2.19 which &quot;means any information: (a) that identifies or can be used to identify, contact or precisely locate the person to whom such information pertains; (b) from which identification or contact information of an individual person can be derived; or (c) as otherwise may be defined by Applicable Law.&quot;</b><div class='cap'>Since LargeCo will be sharing Personal Information (or PII) with AgentCo under the Agreement, it is crucial that Personal Information is defined.</div></td></tr><tr><td>13</td><td>Commercial Context</td><td>10</td><td><b>Inserts a definition for User in Section 2.23 which &quot;means users given access to the Service and/or Deliverables provided by AgentCo.&quot;</b><div class='cap'>The term Users must be defined  since it is a term that is used throughout the Agreement and it is really a specific subset of people using the Service under the Agreement.</div></td></tr><tr><td>14</td><td>Commercial Context</td><td>10</td><td><b>Inserts a definition for &quot;User Information&quot; in Section 2.24 which includes all information pertaining to, provided by, or collected about Users on or through use of the Service.</b><div class='cap'>The term User Information requires a definition since it is included in the information being shared by LargeCo with AgentCo under the Agreement.</div></td></tr><tr><td>15</td><td>Commercial Context</td><td>10</td><td><b>Inserts payment terms in Section 6.1  to describe how invoices shall be paid when they are undisputed.</b><div class='cap'>Payment terms form an essential part of any agreement between two parties.</div></td></tr><tr><td>16</td><td>Commercial Context</td><td>8</td><td><b>Removes interest on late payments in Section 6.3 &quot;accruing daily and compounding monthly, at the prevailing Federal Funds Rate (floored at zero) plus 1.5% per annum.&quot;</b><div class='cap'>Interest on late payments should be reasonable.</div></td></tr><tr><td>17</td><td>Commercial Context</td><td>8</td><td><b>Inserts in Section 7.1 a unilateral right to terminate the Agreement by LargeCo.</b><div class='cap'>In the event LargeCo is not satisfied with the Services, it should have the right to terminate the Agreement upon 30 days&#x27; written notice.</div></td></tr><tr><td>18</td><td>Commercial Context</td><td>10</td><td><b>Inserts carveouts in the liability cap Section 10.2 which include &quot;AgentCo’s breach of its confidentiality obligations, AgentCo’s breach of its data and information security obligations, and Customer&#x27;s breach of Section 3.2, each party&#x27;s total liability under this Agreement will not exceed two times the aggregate amounts paid by Customer to AgentCo in the twelve (12) months immediately preceding the event giving rise to the claim.&quot;</b><div class='cap'>AgentCo shall not be allowed to disclaim liability for certain acts or omissions which it holds direct responsibility for and, therefore, these provisions must be carved out of any liability cap.</div></td></tr><tr><td>19</td><td>Commercial Context</td><td>6</td><td><b>Rejects in Section 11 the &quot;Use of Name&quot; clause that gives AgentCo the right to identify LargeCo as a customer using its logo.</b><div class='cap'>LargeCo should not give away rights to every third-party service provider to use its name and logo, carte blanche, for free advertising purposes.</div></td></tr><tr><td>20</td><td>Commercial Context</td><td>10</td><td><b>Inserts Insurance Requirements as Exhibit B to include standard insurance coverage and limit requirements for AgentCo in order to provide the Service.</b><div class='cap'>For any provider of services, proof of insurance coverages and limits should be required prior to the commencement of any work.</div></td></tr><tr><td>21</td><td>Commercial Context</td><td>10</td><td><b>Inserts Exhibit C, Privacy &amp; Data Security Requirements to include physical, technical, and administrative security obligations for AgentCo in providing the Service.</b><div class='cap'>When sharing PII or entering into a SaaS agreement or sharing data of any kind, it is critical to have a privacy and data security agreement in place.</div></td></tr></tbody></table><style>.cap{color:var(--muted);font-family:var(--sans);font-size:.85em;font-style:italic;margin-top:.25em}</style><div class="foot">Crosby RedlineBench · case study · synthetic data — safe to share · <a href="../../index.html">index</a></div></main><script>
+(function(){var root=document.documentElement,box=document.createElement('div');box.className='controls';
+var WIDTHS=['narrow','cozy','wide','full'],WLAB={narrow:'Narrow',cozy:'Cozy',wide:'Wide',full:'Full'};
+function curW(){return root.getAttribute('data-width')||'cozy';}
+var w=document.createElement('button');w.className='ctrl';
+function uW(){w.innerHTML='<span class="k">↔</span> '+WLAB[curW()];}
+w.onclick=function(){var n=WIDTHS[(WIDTHS.indexOf(curW())+1)%WIDTHS.length];
+root.setAttribute('data-width',n);try{localStorage.setItem('cc-width',n);}catch(e){}uW();};
+var b=document.createElement('button');b.className='ctrl';
+function uT(){var d=root.classList.contains('dark');b.innerHTML='<span class="k">'+(d?'☀':'☾')+'</span> '+(d?'Light':'Dark');}
+b.onclick=function(){var d=root.classList.toggle('dark');
+try{localStorage.setItem('cc-theme',d?'dark':'light');}catch(e){}uT();};
+box.appendChild(w);box.appendChild(b);document.body.appendChild(box);uW();uT();})();
+</script></body></html>

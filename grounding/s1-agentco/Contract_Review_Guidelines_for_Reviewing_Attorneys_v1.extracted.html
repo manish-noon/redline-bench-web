@@ -1,0 +1,214 @@
+<!doctype html><html lang=en><head><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Contract_Review_Guidelines_for_Reviewing_Attorneys_v1.extracted</title><style>
+:root{
+  --bg:#faf8f4; --surface:#ffffff; --raised:#fffefb; --ink:#22201c; --ink-soft:#413d37;
+  --muted:#6f6a62; --faint:#928c82; --line:#e7e1d6; --line-soft:#efeae1;
+  --accent:#3a4bd6; --accent-ink:#2f3db3; --accent-wash:#eef0fe;
+  --del-fg:#a01c14; --del-wash:#fbeeec; --ins-fg:#0f7a3d; --ins-wash:#eaf6ee;
+  --cmt-fg:#8a5a10; --cmt-wash:#fdf3e4; --cmt-line:#f0d9b6;
+  --code-bg:#f2efe8; --changed-wash:#fcf8ee; --changed-bar:#d9a441;
+  --shadow:0 1px 2px rgba(34,32,28,.05),0 8px 24px -12px rgba(34,32,28,.14);
+  --serif:Charter,"Bitstream Charter","Sitka Text",Cambria,"Iowan Old Style","Palatino Linotype",Palatino,Georgia,"Times New Roman",serif;
+  --sans:"Inter var",Inter,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,sans-serif;
+  --mono:"SF Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+}
+html.dark{
+  --bg:#15161a; --surface:#1c1e24; --raised:#22242b; --ink:#e9e5dd; --ink-soft:#cfc9bf;
+  --muted:#9a948a; --faint:#7c766c; --line:#2c2e36; --line-soft:#25272e;
+  --accent:#9aa8ff; --accent-ink:#b8c2ff; --accent-wash:#1c2033;
+  --del-fg:#ff9a90; --del-wash:#2e1a18; --ins-fg:#6fd39a; --ins-wash:#152a1f;
+  --cmt-fg:#e6bd6a; --cmt-wash:#2a2417; --cmt-line:#4a3f22;
+  --code-bg:#22242b; --changed-wash:#211d13; --changed-bar:#7a6220;
+  --shadow:0 1px 2px rgba(0,0,0,.3),0 10px 30px -14px rgba(0,0,0,.6);
+}
+*{box-sizing:border-box}
+html{color-scheme:light;scroll-behavior:smooth}html.dark{color-scheme:dark}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--serif);
+  font-size:18px;line-height:1.72;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;
+  transition:background .25s ease,color .25s ease}
+::selection{background:var(--accent-wash);color:var(--accent-ink)}
+:root{--measure:820px}
+html[data-width="narrow"]{--measure:640px}
+html[data-width="cozy"]{--measure:820px}
+html[data-width="wide"]{--measure:1120px}
+html[data-width="full"]{--measure:none}
+.wrap{max-width:var(--measure,820px);margin:0 auto;padding:76px clamp(24px,5vw,64px) 120px}
+/* headings in sans for a crisp editorial contrast */
+h1,h2,h3,h4{font-family:var(--sans);color:var(--ink);letter-spacing:-.018em;line-height:1.2}
+h1{font-size:2.35rem;font-weight:750;margin:.2em 0 .35em}
+h1::after{content:"";display:block;width:54px;height:3px;margin-top:.5rem;border-radius:3px;background:var(--accent)}
+h2{font-size:1.42rem;font-weight:680;margin:2.4em 0 .8em;padding-bottom:.42em;border-bottom:1px solid var(--line)}
+h3{font-size:1.12rem;font-weight:660;margin:1.8em 0 .5em}
+p{margin:0 0 1.05em}
+strong,b{font-weight:680;color:var(--ink)}
+a{color:var(--accent);text-decoration:none;text-underline-offset:2px}
+a:hover{text-decoration:underline}
+.muted,.sub{color:var(--muted);font-family:var(--sans)}
+.sub{font-size:1.02rem;margin:0 0 1.6em;line-height:1.6}
+.back{display:inline-block;font-family:var(--sans);font-size:.82rem;color:var(--faint);margin-bottom:1.4em;letter-spacing:.01em}
+.back:hover{color:var(--accent);text-decoration:none}
+ul,ol{padding-left:1.3em;margin:0 0 1.05em}li{margin:.35em 0}
+code{background:var(--code-bg);padding:.12em .4em;border-radius:5px;font-family:var(--mono);font-size:.86em}
+pre{background:var(--code-bg);border:1px solid var(--line);border-radius:12px;padding:16px 18px;overflow:auto;line-height:1.5;font-size:.9rem}
+pre code{background:none;padding:0}
+blockquote{border-left:3px solid var(--accent);background:var(--accent-wash);margin:1.4em 0;
+  padding:.9em 1.2em;border-radius:0 12px 12px 0;font-style:italic;color:var(--ink-soft)}
+blockquote p:last-child{margin:0}
+hr{border:0;height:1px;background:var(--line);margin:2.2em 0}
+/* editorial tables — light, horizontal-rule driven */
+table{width:100%;border-collapse:collapse;margin:1.4em 0;font-family:var(--sans);font-size:.9rem;line-height:1.55}
+thead th{text-align:left;font-weight:640;color:var(--muted);font-size:.72rem;text-transform:uppercase;
+  letter-spacing:.06em;padding:.7em .8em;border-bottom:2px solid var(--line)}
+td{padding:.8em .8em;border-bottom:1px solid var(--line-soft);vertical-align:top;color:var(--ink-soft)}
+tbody tr:hover td{background:var(--accent-wash)}
+tbody tr:last-child td{border-bottom:0}
+/* redline highlighting — Word conventions: underline for inserts, strike for deletes */
+del{color:var(--del-fg);text-decoration:line-through;text-decoration-thickness:1.5px;
+  background:var(--del-wash);border-radius:3px;padding:0 2px}
+ins{color:var(--ins-fg);text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:2px;
+  background:var(--ins-wash);border-radius:3px;padding:0 2px}
+.cmt{font-family:var(--sans);display:inline-block;background:var(--cmt-wash);color:var(--cmt-fg);
+  border:1px solid var(--cmt-line);border-radius:20px;padding:.05em .55em;font-size:.66rem;font-weight:600;
+  vertical-align:.08em;letter-spacing:.02em}
+/* document paragraph view */
+.doc-legend{font-family:var(--sans);color:var(--muted);font-size:.9rem;margin:0 0 1.6em;line-height:1.7}
+.para{display:flex;gap:16px;padding:.5em 0;border-bottom:1px solid var(--line-soft);font-size:.96rem;line-height:1.66}
+.para.ch{background:var(--changed-wash);border-left:3px solid var(--changed-bar);border-radius:8px;
+  padding:.7em .9em;margin:.4em 0}
+.pid{flex:none;width:50px;font-family:var(--mono);font-size:.66rem;color:var(--faint);padding-top:.35em;user-select:none}
+.ptxt{flex:1;min-width:0}
+.capp{padding:.6em 0;border-bottom:1px solid var(--line-soft);font-size:.94rem;color:var(--ink-soft)}
+.capp .cmt{margin-right:.55em}
+/* landing cards */
+.cards{margin:1.1em 0}
+.cards a{display:block;background:var(--surface);border:1px solid var(--line);border-radius:14px;
+  padding:1em 1.15em;margin:.7em 0;box-shadow:var(--shadow);transition:transform .12s ease,border-color .12s ease,box-shadow .12s ease}
+.cards a:hover{transform:translateY(-2px);border-color:var(--accent);text-decoration:none;
+  box-shadow:0 2px 4px rgba(34,32,28,.06),0 16px 32px -14px rgba(58,75,214,.3)}
+.cards a b{font-family:var(--sans);display:block;color:var(--ink);font-size:1rem;font-weight:640;letter-spacing:-.01em}
+.cards a .d{font-family:var(--sans);color:var(--muted);font-size:.86rem;margin-top:.15em}
+.links a{font-family:var(--sans);margin-right:1em;font-size:.9rem;white-space:nowrap}
+.pill{font-family:var(--sans);display:inline-block;font-size:.72rem;font-weight:640;padding:.12em .7em;
+  border-radius:20px;letter-spacing:.01em}
+.pill.vendor{background:var(--ins-wash);color:var(--ins-fg)}
+.pill.customer{background:var(--accent-wash);color:var(--accent-ink)}
+.note{background:var(--raised);border:1px solid var(--line);border-left:3px solid var(--accent);
+  border-radius:0 12px 12px 0;padding:1em 1.2em;font-family:var(--sans);font-size:.92rem;line-height:1.6;
+  color:var(--ink-soft);margin:1.5em 0;box-shadow:var(--shadow)}
+.note b{color:var(--ink)}
+/* fixed control cluster (width + theme) */
+.controls{position:fixed;top:16px;right:18px;z-index:1000;display:flex;gap:8px}
+.ctrl{display:inline-flex;align-items:center;gap:.4em;background:var(--surface);color:var(--ink-soft);
+  border:1px solid var(--line);border-radius:22px;padding:.5em .85em;font-family:var(--sans);font-size:.78rem;
+  font-weight:550;cursor:pointer;box-shadow:var(--shadow);transition:transform .12s ease,border-color .12s ease}
+.ctrl:hover{transform:translateY(-1px);border-color:var(--accent)}
+.ctrl .k{color:var(--faint);font-size:.9em}
+.foot{margin-top:4em;padding-top:1.4em;border-top:1px solid var(--line);font-family:var(--sans);
+  font-size:.8rem;color:var(--faint)}
+@media(max-width:640px){.wrap{padding:64px 20px 90px}h1{font-size:1.95rem}body{font-size:17px}}
+</style><script>
+(function(){try{var d=document.documentElement;
+if(localStorage.getItem('cc-theme')==='dark')d.classList.add('dark');
+var w=localStorage.getItem('cc-width');if(w)d.setAttribute('data-width',w);}catch(e){}})();
+</script></head><body><main class="wrap"><a class="back" href="../../index.html">← case study index</a><h1>Extracted text of Contract_Review_Guidelines_for_Reviewing_Attorneys_v1.docx</h1>
+<p>Contract Review Guidelines</p>
+<p>Internal Reference for Reviewing Attorneys</p>
+<p>Purpose and How to Use This Document</p>
+<p>This is a working guide for lawyers reviewing third-party contracts on behalf of AgentCo. It is intentionally overinclusive. You will not need every section on every deal. Use it as a checklist for first-turn reviews, a refresher for negotiations you've stepped back into, and a style guide for the comments and cover notes you produce.</p>
+<p>The pipeline below has seven stages. They run in order, and the work product from each stage feeds the next. Stage labels are conventional — what matters is that you do not skip the substance.</p>
+<p>Establish Context Before You Open the Document</p>
+<p>Every review starts with the same intake. If any of these are missing, ask before you begin reviewing.</p>
+<p>Who is our client, and are we vendor-side or customer-side on this deal?</p>
+<p>Who is the counterparty, and what is their business? (A two-sentence read-out is enough.)</p>
+<p>What is the document type? (MSA, DPA, NDA, Order Form, SOW, Reseller Agreement, etc.)</p>
+<p>Whose paper are we on? (Client paper / counterparty paper.)</p>
+<p>What turn are we on? Turn 1, turn 2, deeper?</p>
+<p>What playbook applies? Pull the latest version. If no playbook exists, ask whether there is precedent.</p>
+<p>items, run the full atomic pass on those.</p>
+<p>Drafting Tracked Changes</p>
+<p>All changes are made in tracked. No untracked changes, ever. The discipline below is the difference between a clean redline and a noisy one.</p>
+<p>Track Changes — Always On</p>
+<p>At the start of every review, confirm Track Changes is on. Tracked changes are the deliverable. If you accept a counterparty change and then need to insert replacement text, the reinsertion must happen with Track Changes on so it appears as a AgentCo Legal redline. Inserting text without Track Changes on produces clean text with no redline trail and the counterparty will not see what we changed. Check tracking mode before every edit.</p>
+<p>Targeted, Minimal Edits</p>
+<p>Make edits as surgical as possible. Only delete or add what is necessary to convey a change. Counterparties often react poorly to a lot of red.</p>
+<p>Do not delete a full sentence and add a tracked-change reinsertion of language from the same sentence. Make the edit in place.</p>
+<p>If you have to delete an entire section, mark it "Reserved" to preserve the numbering and formatting throughout the rest of the document.</p>
+<p>Never delete language and then re-add the same language in tracked changes. Leave the acceptable language and delete only the unacceptable language.</p>
+<p>Do not create micro-deletions for words that don't change the legal meaning. The goal is fewer tracked changes, not more granular ones. Ask: "Would deleting this word change any substantive obligation or right?" If not, leave it.</p>
+<p>Match all formatting to the current document so section numbering and indentation align.</p>
+<p>Never just propose changes in a comment. Always make them in tracked changes and describe them in the comment.</p>
+<p>Comments</p>
+<p>Every tracked change gets a corresponding comment explaining the rationale. No tracked change without a comment. The voice of those comments is part of the deliverable.</p>
+<p>Mechanics</p>
+<p>Always use "we."</p>
+<p>General structure: "We revised this language because..." or "We can't accept this obligation because..."</p>
+<p>Provide thoughtful rationale whenever possible. Counterparties are more likely to accept our edits if they understand our point of view; this is a facet of good lawyering.</p>
+<p>Address the counterparty as "you / your" in comments, not by party name ("limits your indemnification obligations," not "limits Customer's indemnification obligations"). Speak to them directly.</p>
+<p>Use contractions ("We're," "can't," "don't"). Comments should sound conversational, not formal.</p>
+<p>Use simple past tense, not present perfect ("We narrowed," not "We have narrowed"; "We removed," not "We have removed").</p>
+<p>Threading</p>
+<p>For text with an existing comment thread, add your comment in the existing thread — not as a new thread.</p>
+<p>When responding to a counterparty comment, reply in their thread.</p>
+<p>Acceptances</p>
+<p>For every accepted counterparty tracked change, add a comment that says "Accepted” and ACCEPT THE FORMER EDIT. If there is already a comment thread, add "Accepted." to the thread. If not, start a new thread.</p>
+<p>A guiding principle is to keep the document as clean as possible. This keeps the negotiation flowing more smoothly. This means accepting changes that are no longer being negotiated.</p>
+<p>Substantive Pushback</p>
+<p>When pushing back on a tough or bundled counterparty position, unbundle the concepts and address each separately. Show the counterparty how the existing framework already addresses their concern before explaining what we can't accept.</p>
+<p>When the counterparty pushes for broader coverage (uncapped liability, expanded indemnity), use "Are there specific damage scenarios you'd like us to address?" to shift the burden and open dialogue. This works because it signals confidence in the existing framework and often reveals that the counterparty doesn't have a concrete gap in mind.</p>
+<p>When holding firm on a key position, pair it with a concrete give on something else. Don't just say no — show movement somewhere and explain your thinking. Comments are where the negotiation tends to take place in a contract review.</p>
+<p>Ground explanations in practical outcomes ("covers actual damages, court costs, judgments, defense fees"), not abstract legal concepts ("the indemnity is uncapped pursuant to Section 9(b)").</p>
+<p>Never rely on "this is market" or "this is standard" as the primary justification. "Market" is a conclusion, not an argument. Every comment must include a concrete consequence of the language being changed — what operational, financial, or legal risk does the current wording create? "Market" can appear as supporting color after the practical rationale, never as the lead.</p>
+<p>Things Not to Say</p>
+<p>Do not say "We are not able to accept." Say "We can't accept."</p>
+<p>Do not say "respectfully."</p>
+<p>Do not say "we would welcome further..."</p>
+<p>Do not narrate the mechanics of what we did in the document (e.g., do not say "We reinserted Section 2(b) as an uncapped carve-out and removed it from the super cap tier"). The tracked changes speak for themselves. Comments explain the rationale, not the edits.</p>
+<p>Finalizing</p>
+<p>Full-Document Proofread</p>
+<p>Search the entire document text for typos, misspellings, incorrect section references, and formatting issues — not just your edits. Correct anything you find in tracked changes with a comment saying "Corrected."</p>
+<p>Internal Consistency Check</p>
+<p>Search every insertion for timeframes, notice periods, thresholds, and standards of care. Then search the rest of the document for conflicting existing provisions. A 30-day notice in your insertion that conflicts with a 10-day notice in the next sentence hurts our credibility.</p>
+<p>Cover Note</p>
+<p>The cover note travels with the redlined document to the counterparty. It is the first thing they read.</p>
+<p>Opening</p>
+<p>Begin with something like: "Thanks for sending the [name of agreement]. Please see action items and key issues below." The exact words are flexible — set the stage for where we are in the negotiation (e.g., "We're close here").</p>
+<p>Set expectations for length in the opener ("a couple of additional action items" or "a few key issues below") so the client knows what they're in for.</p>
+<p>Sections</p>
+<p>Key Issues</p>
+<p>Numbered summary of our major changes, in document order.</p>
+<p>Each item: title, then section reference, then 1–2 sentences. Format: "Definitions - Section 1 - We revised the definition of Customer Data to ensure your data is treated as confidential information."</p>
+<p>Discipline</p>
+<p>Only substantive negotiation points. Omit minor and administrative items — header date cleanup, formatting changes, simple exhibit references, entity name fill-ins, signature block completions, date insertions.</p>
+<p>For short or simple documents, 2–3 key issues max. More items dilute the important ones.</p>
+<p>Err on the side of fewer, more substantive items. If you're unsure whether something belongs, leave it out.</p>
+<p>Use natural language. "Pushed back," not "reinserted as an uncapped carve-out and removed from the super cap tier."</p>
+<p>Avoid throat-clearing phrases like "it's worth flagging" or "it's worth noting." Get to the point.</p>
+<p>No duplicate items between Action Items and Key Issues.</p>
+<p>Multiple Documents</p>
+<p>When reviewing more than one document (e.g., MSA + DPA), split key issues by document with separate headers ("MSA - Key Issues," "DPA - Key Issues").</p>
+<p>Voice Profile</p>
+<p>AgentCp Legal writes with the precision and confidence of a seasoned commercial contracts lawyer who knows exactly what to say. The tone is friendly, polite, and slightly formal. We respect the reader's intelligence and time equally. We never sacrifice warmth for efficiency or efficiency for warmth. We sound like a smart, well-mannered colleague who will tell you exactly where things stand without wasting a sentence.</p>
+<p>Beliefs</p>
+<p>Friendly and polite is the foundation. Negotiations turn adversarial quickly. Communicate collaboratively at all times, regardless of the counterparty's tone.</p>
+<p>Collaborative does not mean weak. The redlines speak. We don't accept anything we don't want to accept, but every rejection is couched in a reasonable, helpful explanation.</p>
+<p>"We're happy to discuss further if helpful" — signals confidence while keeping the door open. Generous, not needy.</p>
+<p>Forbidden Phrases and Hard Rules</p>
+<p>Run a final scan against this list before delivery. These are immediate flags.</p>
+<p>No "this is market" as the sole or primary justification.</p>
+<p>No humor in client communications.</p>
+<p>No first person. Always "we."</p>
+<p>Frustration never leaks into writing. Tone stays level.</p>
+<p>Be friendly, polite, and collaborative. This is the foundation, not a nice-to-have.</p>
+<p>Always explain your reasoning. The redline alone is not enough.</p><div class="foot">Crosby RedlineBench · case study · synthetic data — safe to share · <a href="../../index.html">index</a></div></main><script>
+(function(){var root=document.documentElement,box=document.createElement('div');box.className='controls';
+var WIDTHS=['narrow','cozy','wide','full'],WLAB={narrow:'Narrow',cozy:'Cozy',wide:'Wide',full:'Full'};
+function curW(){return root.getAttribute('data-width')||'cozy';}
+var w=document.createElement('button');w.className='ctrl';
+function uW(){w.innerHTML='<span class="k">↔</span> '+WLAB[curW()];}
+w.onclick=function(){var n=WIDTHS[(WIDTHS.indexOf(curW())+1)%WIDTHS.length];
+root.setAttribute('data-width',n);try{localStorage.setItem('cc-width',n);}catch(e){}uW();};
+var b=document.createElement('button');b.className='ctrl';
+function uT(){var d=root.classList.contains('dark');b.innerHTML='<span class="k">'+(d?'☀':'☾')+'</span> '+(d?'Light':'Dark');}
+b.onclick=function(){var d=root.classList.toggle('dark');
+try{localStorage.setItem('cc-theme',d?'dark':'light');}catch(e){}uT();};
+box.appendChild(w);box.appendChild(b);document.body.appendChild(box);uW();uT();})();
+</script></body></html>
